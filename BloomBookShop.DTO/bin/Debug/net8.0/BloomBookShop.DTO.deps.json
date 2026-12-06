@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "BloomBookShop.DTO/1.0.0": {
+        "runtime": {
+          "BloomBookShop.DTO.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "BloomBookShop.DTO/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

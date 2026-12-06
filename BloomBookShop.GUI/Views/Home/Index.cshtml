@@ -1,0 +1,22 @@
+@{ ViewData["Title"] = "Nhà sách của những điều hay"; }
+<a class="skip-link" href="#main-content">Chuyển đến nội dung</a>
+<div id="customer-shell"><partial name="_CustomerHeader" /><main id="main-content" tabindex="-1"></main><partial name="_CustomerFooter" /></div>
+<div id="admin-shell" hidden><partial name="_AdminLayout" /></div>
+<main id="admin-login-shell" tabindex="-1" hidden></main>
+<div id="modal-root"></div><div id="toast-root" aria-live="polite" aria-atomic="true"></div>
+@section Scripts {
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+<script src="~/js/bloom-api.js" asp-append-version="true" defer></script>
+<script src="~/js/admin/bloom-admin-login.js" asp-append-version="true" defer></script>
+<script src="~/js/admin/bloom-admin.js" asp-append-version="true" defer></script>
+<script src="~/js/admin/bloom-admin-catalog.js" asp-append-version="true" defer></script>
+<script src="~/js/admin/bloom-admin-transactions.js" asp-append-version="true" defer></script>
+<script src="~/js/admin/bloom-admin-audience.js" asp-append-version="true" defer></script>
+<script src="~/js/admin/bloom-admin-reports.js" asp-append-version="true" defer></script>
+<script src="~/js/admin/bloom-admin-directory.js" asp-append-version="true" defer></script>
+<script src="~/js/admin/bloom-admin-remote.js" asp-append-version="true" defer></script>
+<script src="~/js/store/bloom-store.js" asp-append-version="true" defer></script>
+<script src="~/js/bloom.js" asp-append-version="true" defer></script>
+}
+

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><GenerateDocumentationFile>true</GenerateDocumentationFile></PropertyGroup>
+  <ItemGroup><Compile Remove="Program.cs;Controllers\**\*.cs;Models\ErrorViewModel.cs" /><ProjectReference Include="..\BloomBookShop.DTO\BloomBookShop.DTO.csproj" /><ProjectReference Include="..\BloomBookShop.DAO\BloomBookShop.DAO.csproj" /><PackageReference Include="BCrypt.Net-Next" Version="4.2.0" /></ItemGroup>
+</Project>
+

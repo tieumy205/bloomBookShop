@@ -1,0 +1,3836 @@
+[
+  {
+    "file": "BloomBookShop.BUS/BackendConfiguration.cs",
+    "class": "BackendConfiguration",
+    "name": "Configure",
+    "parameters": "string connectionString",
+    "return": "void",
+    "description": "Nhận cấu hình kết nối từ host, không chứa credential cố định.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Exceptions/BusinessException.cs",
+    "class": "BusinessException",
+    "name": "BusinessException",
+    "parameters": "string message",
+    "return": "",
+    "description": "Khởi tạo lỗi với thông báo mô tả.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Exceptions/BusinessException.cs",
+    "class": "BusinessException",
+    "name": "BusinessException",
+    "parameters": "string message, Exception inner",
+    "return": "",
+    "description": "Khởi tạo lỗi và giữ lại nguyên nhân gốc.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Infrastructure/AuthorizationUtil.cs",
+    "class": "AuthorizationUtil",
+    "name": "Staff",
+    "parameters": "int actorId, bool superAdmin = false, CancellationToken ct = default",
+    "return": "Task<Employee>",
+    "description": "Thực hiện Staff trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Infrastructure/BackendErrors.cs",
+    "class": "BackendErrors",
+    "name": "IsDatabaseError",
+    "parameters": "Exception exception",
+    "return": "bool",
+    "description": "Thực hiện IsDatabaseError trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Infrastructure/CustomerAccess.cs",
+    "class": "CustomerAccess",
+    "name": "Lock",
+    "parameters": "int userId,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct",
+    "return": "Task<User>",
+    "description": "Thực hiện Lock trong luồng xử lý của module.",
+    "visibility": "internal"
+  },
+  {
+    "file": "BloomBookShop.BUS/Infrastructure/TransactionRunner.cs",
+    "class": "TransactionRunner",
+    "name": "Run",
+    "parameters": "Func<MySqlConnection,MySqlTransaction,Task<T>> action, CancellationToken ct",
+    "return": "Task<T>",
+    "description": "Thực hiện Run trong luồng xử lý của module.",
+    "visibility": "internal"
+  },
+  {
+    "file": "BloomBookShop.BUS/Infrastructure/ValidationUtil.cs",
+    "class": "ValidationUtil",
+    "name": "Require",
+    "parameters": "bool condition, string message",
+    "return": "void",
+    "description": "Thực hiện Require trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Infrastructure/ValidationUtil.cs",
+    "class": "ValidationUtil",
+    "name": "Text",
+    "parameters": "string? value, string label, int max = 255",
+    "return": "string",
+    "description": "Thực hiện Text trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Infrastructure/ValidationUtil.cs",
+    "class": "ValidationUtil",
+    "name": "Account",
+    "parameters": "string userName, string phone, string firstName, string lastName",
+    "return": "void",
+    "description": "Thực hiện Account trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Infrastructure/ValidationUtil.cs",
+    "class": "ValidationUtil",
+    "name": "Phone",
+    "parameters": "string phone",
+    "return": "void",
+    "description": "Thực hiện Phone trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Infrastructure/ValidationUtil.cs",
+    "class": "ValidationUtil",
+    "name": "Limit",
+    "parameters": "int? limit",
+    "return": "int",
+    "description": "Thực hiện Limit trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Infrastructure/ValidationUtil.cs",
+    "class": "ValidationUtil",
+    "name": "Offset",
+    "parameters": "int offset",
+    "return": "int",
+    "description": "Thực hiện Offset trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Infrastructure/ValidationUtil.cs",
+    "class": "ValidationUtil",
+    "name": "Money",
+    "parameters": "decimal value",
+    "return": "decimal",
+    "description": "Thực hiện Money trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Infrastructure/ValidationUtil.cs",
+    "class": "ValidationUtil",
+    "name": "HashPassword",
+    "parameters": "string password",
+    "return": "string",
+    "description": "Thực hiện HashPassword trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Infrastructure/ValidationUtil.cs",
+    "class": "ValidationUtil",
+    "name": "VerifyPassword",
+    "parameters": "string plain, string hash",
+    "return": "bool",
+    "description": "Thực hiện VerifyPassword trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/AddressBUS.cs",
+    "class": "AddressBUS",
+    "name": "GetAll",
+    "parameters": "int userId,CancellationToken ct=default",
+    "return": "Task<List<Address>>",
+    "description": "Đọc và trả dữ liệu All theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/AddressBUS.cs",
+    "class": "AddressBUS",
+    "name": "Format",
+    "parameters": "Address address",
+    "return": "string",
+    "description": "Thực hiện Format trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/AddressBUS.cs",
+    "class": "AddressBUS",
+    "name": "Validate",
+    "parameters": "Address address",
+    "return": "void",
+    "description": "Kiểm tra dữ liệu và ràng buộc nghiệp vụ trước khi ghi.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/AddressBUS.cs",
+    "class": "AddressBUS",
+    "name": "Create",
+    "parameters": "Address address,int userId,CancellationToken ct=default",
+    "return": "Task<int>",
+    "description": "Tạo dữ liệu mới sau validation.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/AddressBUS.cs",
+    "class": "AddressBUS",
+    "name": "Update",
+    "parameters": "Address address,int userId,CancellationToken ct=default",
+    "return": "Task<bool>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/AddressBUS.cs",
+    "class": "AddressBUS",
+    "name": "Delete",
+    "parameters": "int id,int userId,CancellationToken ct=default",
+    "return": "Task<bool>",
+    "description": "Xóa hoặc vô hiệu hóa theo ràng buộc tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/BookBUS.cs",
+    "class": "BookBUS",
+    "name": "GetById",
+    "parameters": "int id, CancellationToken ct = default",
+    "return": "Task<Book?>",
+    "description": "Đọc và trả dữ liệu ById theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/BookBUS.cs",
+    "class": "BookBUS",
+    "name": "GetAll",
+    "parameters": "int? limit = 20, int offset = 0, CancellationToken ct = default",
+    "return": "Task<List<Book>>",
+    "description": "Đọc và trả dữ liệu All theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/BookBUS.cs",
+    "class": "BookBUS",
+    "name": "Search",
+    "parameters": "string query, int? limit = 20, int offset = 0, CancellationToken ct = default",
+    "return": "Task<List<Book>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/BookBUS.cs",
+    "class": "BookBUS",
+    "name": "Count",
+    "parameters": "string query = \"\", CancellationToken ct = default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/BookBUS.cs",
+    "class": "BookBUS",
+    "name": "ValidateBook",
+    "parameters": "Book book",
+    "return": "void",
+    "description": "Kiểm tra quy tắc Book trước khi thay đổi dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/BookBUS.cs",
+    "class": "BookBUS",
+    "name": "Create",
+    "parameters": "Book book, int actorId, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Tạo dữ liệu mới sau validation.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/BookBUS.cs",
+    "class": "BookBUS",
+    "name": "Update",
+    "parameters": "Book book, int actorId, CancellationToken ct = default",
+    "return": "Task",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/BookBUS.cs",
+    "class": "BookBUS",
+    "name": "Delete",
+    "parameters": "int id, int actorId, CancellationToken ct = default",
+    "return": "Task<string>",
+    "description": "Xóa hoặc vô hiệu hóa theo ràng buộc tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/BookBUS.cs",
+    "class": "BookBUS",
+    "name": "SearchPublic",
+    "parameters": "string query,int? limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<List<Book>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/BookBUS.cs",
+    "class": "BookBUS",
+    "name": "CountPublic",
+    "parameters": "string query,CancellationToken ct=default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/BookBUS.cs",
+    "class": "BookBUS",
+    "name": "SearchStock",
+    "parameters": "string range,int? limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<List<Book>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/BookBUS.cs",
+    "class": "BookBUS",
+    "name": "CountStock",
+    "parameters": "string range,CancellationToken ct=default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/BookBUS.cs",
+    "class": "BookBUS",
+    "name": "SetCategories",
+    "parameters": "int bookId,IReadOnlyList<int> categoryIds,int actorId,CancellationToken ct=default",
+    "return": "Task",
+    "description": "Thực hiện SetCategories trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/BookBUS.cs",
+    "class": "BookBUS",
+    "name": "GetLowStock",
+    "parameters": "int? limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<List<Book>>",
+    "description": "Đọc sách sắp hết cho Dashboard, chỉ sách đang hiện.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/BookBUS.cs",
+    "class": "BookBUS",
+    "name": "CountLowStock",
+    "parameters": "CancellationToken ct=default",
+    "return": "Task<long>",
+    "description": "Đếm sách sắp hết đang hiện.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/CartBUS.cs",
+    "class": "CartBUS",
+    "name": "GetAll",
+    "parameters": "int userId,CancellationToken ct=default",
+    "return": "Task<List<CartDetail>>",
+    "description": "Đọc và trả dữ liệu All theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/CartBUS.cs",
+    "class": "CartBUS",
+    "name": "AddItem",
+    "parameters": "int userId,int bookId,int quantity,CancellationToken ct=default",
+    "return": "Task<int>",
+    "description": "Thực hiện AddItem trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/CartBUS.cs",
+    "class": "CartBUS",
+    "name": "UpdateItem",
+    "parameters": "int userId,int detailId,int quantity,CancellationToken ct=default",
+    "return": "Task<bool>",
+    "description": "Cập nhật Item theo điều kiện của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/CartBUS.cs",
+    "class": "CartBUS",
+    "name": "RemoveItem",
+    "parameters": "int userId,int detailId,CancellationToken ct=default",
+    "return": "Task<bool>",
+    "description": "Thực hiện RemoveItem trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/CartBUS.cs",
+    "class": "CartBUS",
+    "name": "Change",
+    "parameters": "int userId,int detailId,int quantity,bool remove,CancellationToken ct",
+    "return": "Task<bool>",
+    "description": "Thực hiện Change trong luồng xử lý của module.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/CategoryBUS.cs",
+    "class": "CategoryBUS",
+    "name": "GetAll",
+    "parameters": "int? limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<List<Category>>",
+    "description": "Đọc và trả dữ liệu All theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/CategoryBUS.cs",
+    "class": "CategoryBUS",
+    "name": "Search",
+    "parameters": "string query,int? limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<List<Category>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/CategoryBUS.cs",
+    "class": "CategoryBUS",
+    "name": "Count",
+    "parameters": "string query=\"\",CancellationToken ct=default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/CategoryBUS.cs",
+    "class": "CategoryBUS",
+    "name": "Create",
+    "parameters": "Category entity,int actorId,CancellationToken ct=default",
+    "return": "Task<int>",
+    "description": "Tạo dữ liệu mới sau validation.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/CategoryBUS.cs",
+    "class": "CategoryBUS",
+    "name": "Update",
+    "parameters": "Category entity,int actorId,CancellationToken ct=default",
+    "return": "Task",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/CategoryBUS.cs",
+    "class": "CategoryBUS",
+    "name": "Delete",
+    "parameters": "int id,int actorId,CancellationToken ct=default",
+    "return": "Task",
+    "description": "Xóa hoặc vô hiệu hóa theo ràng buộc tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/EmployeeBUS.cs",
+    "class": "EmployeeBUS",
+    "name": "Login",
+    "parameters": "string userName,string password,CancellationToken ct=default",
+    "return": "Task<Employee>",
+    "description": "Kiểm tra bcrypt/trạng thái và trả danh tính đã loại hash mật khẩu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/EmployeeBUS.cs",
+    "class": "EmployeeBUS",
+    "name": "Validate",
+    "parameters": "Employee employee",
+    "return": "void",
+    "description": "Kiểm tra dữ liệu và ràng buộc nghiệp vụ trước khi ghi.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/EmployeeBUS.cs",
+    "class": "EmployeeBUS",
+    "name": "GetAll",
+    "parameters": "int actorId,int? limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<List<Employee>>",
+    "description": "Đọc và trả dữ liệu All theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/EmployeeBUS.cs",
+    "class": "EmployeeBUS",
+    "name": "Create",
+    "parameters": "Employee employee,int actorId,CancellationToken ct=default",
+    "return": "Task<int>",
+    "description": "Tạo dữ liệu mới sau validation.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/EmployeeBUS.cs",
+    "class": "EmployeeBUS",
+    "name": "Update",
+    "parameters": "Employee employee,int actorId,CancellationToken ct=default",
+    "return": "Task",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/EmployeeBUS.cs",
+    "class": "EmployeeBUS",
+    "name": "Delete",
+    "parameters": "int id,int actorId,CancellationToken ct=default",
+    "return": "Task",
+    "description": "Xóa hoặc vô hiệu hóa theo ràng buộc tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/EmployeeBUS.cs",
+    "class": "EmployeeBUS",
+    "name": "Count",
+    "parameters": "string query,int actorId,CancellationToken ct=default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/EmployeeBUS.cs",
+    "class": "EmployeeBUS",
+    "name": "Search",
+    "parameters": "string query,int actorId,int? limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<List<Employee>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/EmployeeBUS.cs",
+    "class": "EmployeeBUS",
+    "name": "ChangePassword",
+    "parameters": "int actorId,string current,string next,CancellationToken ct=default",
+    "return": "Task",
+    "description": "Thực hiện ChangePassword trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/GoodsReceivedNoteBUS.cs",
+    "class": "GoodsReceivedNoteBUS",
+    "name": "GetAll",
+    "parameters": "int? limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<List<GoodsReceivedNote>>",
+    "description": "Đọc và trả dữ liệu All theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/GoodsReceivedNoteBUS.cs",
+    "class": "GoodsReceivedNoteBUS",
+    "name": "GetById",
+    "parameters": "int id,CancellationToken ct=default",
+    "return": "Task<GoodsReceivedNote?>",
+    "description": "Đọc và trả dữ liệu ById theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/GoodsReceivedNoteBUS.cs",
+    "class": "GoodsReceivedNoteBUS",
+    "name": "GetDetails",
+    "parameters": "int id,CancellationToken ct=default",
+    "return": "Task<List<GRNDetail>>",
+    "description": "Đọc và trả dữ liệu Details theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/GoodsReceivedNoteBUS.cs",
+    "class": "GoodsReceivedNoteBUS",
+    "name": "Create",
+    "parameters": "int supplierId,int actorId,CancellationToken ct=default",
+    "return": "Task<int>",
+    "description": "Tạo dữ liệu mới sau validation.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/GoodsReceivedNoteBUS.cs",
+    "class": "GoodsReceivedNoteBUS",
+    "name": "LockDraft",
+    "parameters": "int id,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct",
+    "return": "Task<GoodsReceivedNote>",
+    "description": "Thực hiện LockDraft trong luồng xử lý của module.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/GoodsReceivedNoteBUS.cs",
+    "class": "GoodsReceivedNoteBUS",
+    "name": "UpdateDraft",
+    "parameters": "int id,int supplierId,int employeeId,int actorId,CancellationToken ct=default",
+    "return": "Task",
+    "description": "Cập nhật Draft theo điều kiện của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/GoodsReceivedNoteBUS.cs",
+    "class": "GoodsReceivedNoteBUS",
+    "name": "CalculateTotal",
+    "parameters": "IEnumerable<GRNDetail> details",
+    "return": "decimal",
+    "description": "Thực hiện CalculateTotal trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/GoodsReceivedNoteBUS.cs",
+    "class": "GoodsReceivedNoteBUS",
+    "name": "CalculateAverage",
+    "parameters": "int stock,decimal oldAverage,int quantity,decimal cost,decimal discount",
+    "return": "decimal",
+    "description": "Thực hiện CalculateAverage trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/GoodsReceivedNoteBUS.cs",
+    "class": "GoodsReceivedNoteBUS",
+    "name": "SaveDetail",
+    "parameters": "int noteId,GRNDetail detail,int actorId,CancellationToken ct=default",
+    "return": "Task<int>",
+    "description": "Thêm/sửa chi tiết phiếu Draft và cập nhật tổng tiền nguyên tử.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/GoodsReceivedNoteBUS.cs",
+    "class": "GoodsReceivedNoteBUS",
+    "name": "Recalculate",
+    "parameters": "GoodsReceivedNote note,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct",
+    "return": "Task",
+    "description": "Thực hiện Recalculate trong luồng xử lý của module.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/GoodsReceivedNoteBUS.cs",
+    "class": "GoodsReceivedNoteBUS",
+    "name": "RemoveDetail",
+    "parameters": "int noteId,int detailId,int actorId,CancellationToken ct=default",
+    "return": "Task",
+    "description": "Thực hiện RemoveDetail trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/GoodsReceivedNoteBUS.cs",
+    "class": "GoodsReceivedNoteBUS",
+    "name": "Delete",
+    "parameters": "int id,int actorId,CancellationToken ct=default",
+    "return": "Task",
+    "description": "Xóa hoặc vô hiệu hóa theo ràng buộc tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/GoodsReceivedNoteBUS.cs",
+    "class": "GoodsReceivedNoteBUS",
+    "name": "Complete",
+    "parameters": "int id,int actorId,CancellationToken ct=default",
+    "return": "Task",
+    "description": "Hoàn thành theo trạng thái hiện tại, đảm bảo bất biến và transaction.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/GoodsReceivedNoteBUS.cs",
+    "class": "GoodsReceivedNoteBUS",
+    "name": "Import",
+    "parameters": "GRNDetail line,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct",
+    "return": "Task",
+    "description": "Nhập sách đã khóa, tính bình quân và ghi sổ kho nguyên tử.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/GoodsReceivedNoteBUS.cs",
+    "class": "GoodsReceivedNoteBUS",
+    "name": "Search",
+    "parameters": "string query,int? limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<List<GoodsReceivedNote>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/GoodsReceivedNoteBUS.cs",
+    "class": "GoodsReceivedNoteBUS",
+    "name": "Count",
+    "parameters": "string query=\"\",CancellationToken ct=default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/InventoryBUS.cs",
+    "class": "InventoryBUS",
+    "name": "GetByBook",
+    "parameters": "int bookId,int actorId,int? limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<List<InventoryTransaction>>",
+    "description": "Đọc và trả dữ liệu ByBook theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/InventoryBUS.cs",
+    "class": "InventoryBUS",
+    "name": "CountByBook",
+    "parameters": "int bookId,int actorId,CancellationToken ct=default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.cs",
+    "class": "OrderBUS",
+    "name": "CreateOrder",
+    "parameters": "int userId,int addressId,int paymentId,int shippingMethodId,IReadOnlyList<int>? promotionIds=null,IReadOnlyList<int>? cartDetailIds=null,CancellationToken ct=default",
+    "return": "Task<int>",
+    "description": "Tạo đơn, snapshot giá/địa chỉ, trừ kho và ghi sổ trong một transaction.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.cs",
+    "class": "OrderBUS",
+    "name": "SelectCartLines",
+    "parameters": "List<CartDetail> all,IReadOnlyList<int>? selected",
+    "return": "List<CartDetail>",
+    "description": "Thực hiện SelectCartLines trong luồng xử lý của module.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.cs",
+    "class": "OrderBUS",
+    "name": "PrepareDetails",
+    "parameters": "List<CartDetail> lines,DateTime at,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct",
+    "return": "Task<List<OrderDetail>>",
+    "description": "Thực hiện PrepareDetails trong luồng xử lý của module.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.cs",
+    "class": "OrderBUS",
+    "name": "BuildOrder",
+    "parameters": "int userId,int addressId,int paymentId,int shippingMethodId,int? promotionId,List<OrderDetail> details,DateTime at,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct",
+    "return": "Task<Order>",
+    "description": "Thực hiện BuildOrder trong luồng xử lý của module.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.cs",
+    "class": "OrderBUS",
+    "name": "PersistItems",
+    "parameters": "Order order,List<OrderDetail> details,List<CartDetail> lines,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct",
+    "return": "Task",
+    "description": "Thực hiện PersistItems trong luồng xử lý của module.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.cs",
+    "class": "OrderBUS",
+    "name": "MoveStock",
+    "parameters": "Book book,int quantity,bool returned,int orderId,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct",
+    "return": "Task",
+    "description": "Ghi thay đổi tồn và bút toán kho cùng transaction, không đổi giá vốn.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.Lifecycle.cs",
+    "class": "OrderBUS",
+    "name": "GetById",
+    "parameters": "int id,int userId,CancellationToken ct=default",
+    "return": "Task<Order>",
+    "description": "Đọc và trả dữ liệu ById theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.Lifecycle.cs",
+    "class": "OrderBUS",
+    "name": "GetAll",
+    "parameters": "int userId,int? limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<List<Order>>",
+    "description": "Đọc và trả dữ liệu All theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.Lifecycle.cs",
+    "class": "OrderBUS",
+    "name": "Count",
+    "parameters": "int userId,CancellationToken ct=default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.Lifecycle.cs",
+    "class": "OrderBUS",
+    "name": "GetDetails",
+    "parameters": "int id,int userId,CancellationToken ct=default",
+    "return": "Task<List<OrderDetail>>",
+    "description": "Đọc và trả dữ liệu Details theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.Lifecycle.cs",
+    "class": "OrderBUS",
+    "name": "ValidateTransition",
+    "parameters": "string current,string next",
+    "return": "void",
+    "description": "Kiểm tra quy tắc Transition trước khi thay đổi dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.Lifecycle.cs",
+    "class": "OrderBUS",
+    "name": "Confirm",
+    "parameters": "int id,int employeeId,CancellationToken ct=default",
+    "return": "Task<bool>",
+    "description": "Xác nhận đơn Processing và gán nhân viên đang hoạt động.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.Lifecycle.cs",
+    "class": "OrderBUS",
+    "name": "Ship",
+    "parameters": "int id,int employeeId,CancellationToken ct=default",
+    "return": "Task<bool>",
+    "description": "Chuyển đơn Confirmed sang Shipping.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.Lifecycle.cs",
+    "class": "OrderBUS",
+    "name": "Complete",
+    "parameters": "int id,int employeeId,CancellationToken ct=default",
+    "return": "Task<bool>",
+    "description": "Hoàn thành theo trạng thái hiện tại, đảm bảo bất biến và transaction.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.Lifecycle.cs",
+    "class": "OrderBUS",
+    "name": "Transition",
+    "parameters": "int id,string next,int employeeId,CancellationToken ct",
+    "return": "Task<bool>",
+    "description": "Thực hiện Transition trong luồng xử lý của module.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.Lifecycle.cs",
+    "class": "OrderBUS",
+    "name": "Cancel",
+    "parameters": "int id,int userId,CancellationToken ct=default",
+    "return": "Task<bool>",
+    "description": "Hủy đơn Processing, hoàn tồn đã xuất và giữ nguyên giá vốn.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.Lifecycle.cs",
+    "class": "OrderBUS",
+    "name": "MarkPaid",
+    "parameters": "int id,int employeeId,CancellationToken ct=default",
+    "return": "Task<bool>",
+    "description": "Thực hiện MarkPaid trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.Lifecycle.cs",
+    "class": "OrderBUS",
+    "name": "IsCod",
+    "parameters": "Payment payment",
+    "return": "bool",
+    "description": "Thực hiện IsCod trong luồng xử lý của module.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.Lifecycle.cs",
+    "class": "OrderBUS",
+    "name": "ValidateIssuedStock",
+    "parameters": "int id,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct",
+    "return": "Task",
+    "description": "Kiểm tra quy tắc IssuedStock trước khi thay đổi dữ liệu.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.Lifecycle.cs",
+    "class": "OrderBUS",
+    "name": "SearchAdmin",
+    "parameters": "string query,int actorId,int? limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<List<Order>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.Lifecycle.cs",
+    "class": "OrderBUS",
+    "name": "CountAdmin",
+    "parameters": "string query,int actorId,CancellationToken ct=default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.Lifecycle.cs",
+    "class": "OrderBUS",
+    "name": "GetAdminById",
+    "parameters": "int id,int actorId,CancellationToken ct=default",
+    "return": "Task<Order>",
+    "description": "Đọc và trả dữ liệu AdminById theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.Lifecycle.cs",
+    "class": "OrderBUS",
+    "name": "GetAdminDetails",
+    "parameters": "int id,int actorId,CancellationToken ct=default",
+    "return": "Task<List<OrderDetail>>",
+    "description": "Đọc và trả dữ liệu AdminDetails theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/OrderBUS.Lifecycle.cs",
+    "class": "OrderBUS",
+    "name": "CancelAdmin",
+    "parameters": "int id,int actorId,CancellationToken ct=default",
+    "return": "Task<bool>",
+    "description": "Thực hiện CancelAdmin trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/PaymentBUS.cs",
+    "class": "PaymentBUS",
+    "name": "GetAll",
+    "parameters": "CancellationToken ct=default",
+    "return": "Task<List<Payment>>",
+    "description": "Đọc và trả dữ liệu All theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/PromotionBUS.Management.cs",
+    "class": "PromotionBUS",
+    "name": "GetAll",
+    "parameters": "int? limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<List<Promotion>>",
+    "description": "Đọc và trả dữ liệu All theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/PromotionBUS.Management.cs",
+    "class": "PromotionBUS",
+    "name": "Validate",
+    "parameters": "Promotion promotion,BillBasedPromotion? bill,VoucherPromotion? voucher,IReadOnlyList<ProductPromotion>? products",
+    "return": "void",
+    "description": "Kiểm tra dữ liệu và ràng buộc nghiệp vụ trước khi ghi.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/PromotionBUS.Management.cs",
+    "class": "PromotionBUS",
+    "name": "Create",
+    "parameters": "Promotion promotion,BillBasedPromotion? bill,VoucherPromotion? voucher,IReadOnlyList<ProductPromotion>? products,int actorId,CancellationToken ct=default",
+    "return": "Task<int>",
+    "description": "Tạo dữ liệu mới sau validation.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/PromotionBUS.Management.cs",
+    "class": "PromotionBUS",
+    "name": "Update",
+    "parameters": "Promotion promotion,BillBasedPromotion? bill,VoucherPromotion? voucher,IReadOnlyList<ProductPromotion>? products,int actorId,CancellationToken ct=default",
+    "return": "Task",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/PromotionBUS.Management.cs",
+    "class": "PromotionBUS",
+    "name": "Delete",
+    "parameters": "int id,int actorId,CancellationToken ct=default",
+    "return": "Task",
+    "description": "Xóa hoặc vô hiệu hóa theo ràng buộc tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/PromotionBUS.Management.cs",
+    "class": "PromotionBUS",
+    "name": "ClearRules",
+    "parameters": "int id,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct",
+    "return": "Task",
+    "description": "Thực hiện ClearRules trong luồng xử lý của module.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/PromotionBUS.Management.cs",
+    "class": "PromotionBUS",
+    "name": "SaveRules",
+    "parameters": "Promotion promotion,BillBasedPromotion? bill,VoucherPromotion? voucher,IReadOnlyList<ProductPromotion>? products,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct",
+    "return": "Task",
+    "description": "Thực hiện SaveRules trong luồng xử lý của module.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/PromotionBUS.Management.cs",
+    "class": "PromotionBUS",
+    "name": "Search",
+    "parameters": "string query,int? limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<List<Promotion>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/PromotionBUS.Management.cs",
+    "class": "PromotionBUS",
+    "name": "Count",
+    "parameters": "string query=\"\",CancellationToken ct=default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/PromotionBUS.Management.cs",
+    "class": "PromotionBUS",
+    "name": "GetEffective",
+    "parameters": "CancellationToken ct=default",
+    "return": "Task<List<Promotion>>",
+    "description": "Đọc và trả dữ liệu Effective theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/PromotionBUS.Management.cs",
+    "class": "PromotionBUS",
+    "name": "GetById",
+    "parameters": "int id,CancellationToken ct=default",
+    "return": "Task<BloomBookShop.BUS.Models.PromotionDefinition>",
+    "description": "Đọc và trả dữ liệu ById theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/PromotionBUS.Pricing.cs",
+    "class": "PromotionBUS",
+    "name": "ProductPrice",
+    "parameters": "decimal salePrice,decimal percent",
+    "return": "decimal",
+    "description": "Thực hiện ProductPrice trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/PromotionBUS.Pricing.cs",
+    "class": "PromotionBUS",
+    "name": "GetProductPrice",
+    "parameters": "Book book,DateTime at,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct",
+    "return": "Task<decimal>",
+    "description": "Đọc và trả dữ liệu ProductPrice theo phạm vi được phép.",
+    "visibility": "internal"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/PromotionBUS.Pricing.cs",
+    "class": "PromotionBUS",
+    "name": "GetOrderDiscount",
+    "parameters": "int? promotionId,decimal subTotal,DateTime at,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct",
+    "return": "Task<decimal>",
+    "description": "Đọc và trả dữ liệu OrderDiscount theo phạm vi được phép.",
+    "visibility": "internal"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/ReportBUS.cs",
+    "class": "ReportBUS",
+    "name": "AllocateDiscount",
+    "parameters": "IReadOnlyList<decimal> amounts,decimal discount",
+    "return": "IReadOnlyList<decimal>",
+    "description": "Phân bổ giảm giá theo tỷ lệ, giữ đúng tổng đến từng xu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/ReportBUS.cs",
+    "class": "ReportBUS",
+    "name": "GetSales",
+    "parameters": "DateTime from,DateTime to,string group,string period,int actorId,CancellationToken ct=default",
+    "return": "Task<ReportResult>",
+    "description": "Tính doanh thu/lợi nhuận từ snapshot đơn Completed trong kỳ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/ReportBUS.cs",
+    "class": "ReportBUS",
+    "name": "Aggregate",
+    "parameters": "List<Order> orders,List<OrderDetail> details,Dictionary<int,string> books,Dictionary<int,string> staff,Dictionary<int,string> customers,string group,string period",
+    "return": "ReportResult",
+    "description": "Thực hiện Aggregate trong luồng xử lý của module.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/ReportBUS.cs",
+    "class": "ReportBUS",
+    "name": "Period",
+    "parameters": "DateTime at,string period",
+    "return": "string",
+    "description": "Thực hiện Period trong luồng xử lý của module.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/ReportBUS.cs",
+    "class": "ReportBUS",
+    "name": "PeriodName",
+    "parameters": "DateTime at,string period",
+    "return": "string",
+    "description": "Tạo nhãn thời gian dễ đọc; mã kỳ ISO riêng dùng để sắp xếp đúng thời gian.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/ShippingMethodBUS.cs",
+    "class": "ShippingMethodBUS",
+    "name": "GetActive",
+    "parameters": "CancellationToken ct=default",
+    "return": "Task<List<ShippingMethod>>",
+    "description": "Đọc và trả dữ liệu Active theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/ShippingMethodBUS.cs",
+    "class": "ShippingMethodBUS",
+    "name": "GetAll",
+    "parameters": "int? limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<List<ShippingMethod>>",
+    "description": "Đọc và trả dữ liệu All theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/ShippingMethodBUS.cs",
+    "class": "ShippingMethodBUS",
+    "name": "CalculateFee",
+    "parameters": "ShippingMethod method,decimal subTotal",
+    "return": "decimal",
+    "description": "Thực hiện CalculateFee trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/ShippingMethodBUS.cs",
+    "class": "ShippingMethodBUS",
+    "name": "Validate",
+    "parameters": "ShippingMethod method",
+    "return": "void",
+    "description": "Kiểm tra dữ liệu và ràng buộc nghiệp vụ trước khi ghi.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/ShippingMethodBUS.cs",
+    "class": "ShippingMethodBUS",
+    "name": "Create",
+    "parameters": "ShippingMethod method,int actorId,CancellationToken ct=default",
+    "return": "Task<int>",
+    "description": "Tạo dữ liệu mới sau validation.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/ShippingMethodBUS.cs",
+    "class": "ShippingMethodBUS",
+    "name": "Update",
+    "parameters": "ShippingMethod method,int actorId,CancellationToken ct=default",
+    "return": "Task",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/ShippingMethodBUS.cs",
+    "class": "ShippingMethodBUS",
+    "name": "Delete",
+    "parameters": "int id,int actorId,CancellationToken ct=default",
+    "return": "Task",
+    "description": "Xóa hoặc vô hiệu hóa theo ràng buộc tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/SupplierBUS.cs",
+    "class": "SupplierBUS",
+    "name": "GetAll",
+    "parameters": "int? limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<List<Supplier>>",
+    "description": "Đọc và trả dữ liệu All theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/SupplierBUS.cs",
+    "class": "SupplierBUS",
+    "name": "Search",
+    "parameters": "string query,int? limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<List<Supplier>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/SupplierBUS.cs",
+    "class": "SupplierBUS",
+    "name": "Count",
+    "parameters": "string query=\"\",CancellationToken ct=default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/SupplierBUS.cs",
+    "class": "SupplierBUS",
+    "name": "Create",
+    "parameters": "Supplier entity,int actorId,CancellationToken ct=default",
+    "return": "Task<int>",
+    "description": "Tạo dữ liệu mới sau validation.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/SupplierBUS.cs",
+    "class": "SupplierBUS",
+    "name": "Update",
+    "parameters": "Supplier entity,int actorId,CancellationToken ct=default",
+    "return": "Task",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/SupplierBUS.cs",
+    "class": "SupplierBUS",
+    "name": "Delete",
+    "parameters": "int id,int actorId,CancellationToken ct=default",
+    "return": "Task",
+    "description": "Xóa hoặc vô hiệu hóa theo ràng buộc tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/UserBUS.cs",
+    "class": "UserBUS",
+    "name": "Login",
+    "parameters": "string userName,string password,CancellationToken ct=default",
+    "return": "Task<User>",
+    "description": "Kiểm tra bcrypt/trạng thái và trả danh tính đã loại hash mật khẩu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/UserBUS.cs",
+    "class": "UserBUS",
+    "name": "Create",
+    "parameters": "User user,CancellationToken ct=default",
+    "return": "Task<int>",
+    "description": "Tạo dữ liệu mới sau validation.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/UserBUS.cs",
+    "class": "UserBUS",
+    "name": "Validate",
+    "parameters": "User user",
+    "return": "void",
+    "description": "Kiểm tra dữ liệu và ràng buộc nghiệp vụ trước khi ghi.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/UserBUS.cs",
+    "class": "UserBUS",
+    "name": "GetById",
+    "parameters": "int userId,CancellationToken ct=default",
+    "return": "Task<User>",
+    "description": "Đọc và trả dữ liệu ById theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/UserBUS.cs",
+    "class": "UserBUS",
+    "name": "Update",
+    "parameters": "User user,int userId,CancellationToken ct=default",
+    "return": "Task",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/UserBUS.cs",
+    "class": "UserBUS",
+    "name": "ChangePassword",
+    "parameters": "int userId,string current,string next,CancellationToken ct=default",
+    "return": "Task<bool>",
+    "description": "Thực hiện ChangePassword trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/UserBUS.cs",
+    "class": "UserBUS",
+    "name": "Search",
+    "parameters": "string query,int actorId,int? limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<List<User>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/UserBUS.cs",
+    "class": "UserBUS",
+    "name": "Count",
+    "parameters": "string query,int actorId,CancellationToken ct=default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/UserBUS.cs",
+    "class": "UserBUS",
+    "name": "SetStatus",
+    "parameters": "int id,bool active,int actorId,CancellationToken ct=default",
+    "return": "Task",
+    "description": "Thực hiện SetStatus trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.BUS/Services/UserBUS.cs",
+    "class": "UserBUS",
+    "name": "UpdateAdmin",
+    "parameters": "User user,int actorId,CancellationToken ct=default",
+    "return": "Task",
+    "description": "Cập nhật Admin theo điều kiện của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/AddressDAO.cs",
+    "class": "AddressDAO",
+    "name": "FindAll",
+    "parameters": "int limit = 20, int offset = 0, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<Address>>",
+    "description": "Đọc dữ liệu All bằng truy vấn tham số.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/AddressDAO.cs",
+    "class": "AddressDAO",
+    "name": "FindById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<Address?>",
+    "description": "Tìm dữ liệu theo Id.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/AddressDAO.cs",
+    "class": "AddressDAO",
+    "name": "FindByIdForUpdate",
+    "parameters": "int id, MySqlConnection conn, MySqlTransaction tx, CancellationToken ct = default",
+    "return": "Task<Address?>",
+    "description": "Tìm dữ liệu theo Id For Update.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/AddressDAO.cs",
+    "class": "AddressDAO",
+    "name": "Search",
+    "parameters": "string query, int limit, int offset, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<Address>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/AddressDAO.cs",
+    "class": "AddressDAO",
+    "name": "Count",
+    "parameters": "string query = \"\", MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/AddressDAO.cs",
+    "class": "AddressDAO",
+    "name": "Insert",
+    "parameters": "Address entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Chèn dữ liệu bằng parameters, không ghi các cột generated.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/AddressDAO.cs",
+    "class": "AddressDAO",
+    "name": "Update",
+    "parameters": "Address entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/AddressDAO.cs",
+    "class": "AddressDAO",
+    "name": "DeleteById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Xóa dữ liệu theo khóa được truyền, để ràng buộc FK của MySQL bảo vệ tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/AddressDAO.cs",
+    "class": "AddressDAO",
+    "name": "Query",
+    "parameters": "string sql, MySqlParameter[] parameters, MySqlConnection? conn, MySqlTransaction? tx, CancellationToken ct",
+    "return": "Task<List<Address>>",
+    "description": "Đọc DTO qua DbCommands, dùng lại connection/transaction nếu được truyền.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/AddressDAO.cs",
+    "class": "AddressDAO",
+    "name": "Map",
+    "parameters": "MySqlDataReader r",
+    "return": "Address",
+    "description": "Ánh xạ một dòng MySQL sang DTO, giữ đúng nullability.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/AddressDAO.Relations.cs",
+    "class": "AddressDAO",
+    "name": "FindByUser",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<Address>>",
+    "description": "Tìm dữ liệu theo User.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/AddressDAO.Relations.cs",
+    "class": "AddressDAO",
+    "name": "ResetDefault",
+    "parameters": "int userId, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Thực hiện ResetDefault trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BillBasedPromotionDAO.cs",
+    "class": "BillBasedPromotionDAO",
+    "name": "Insert",
+    "parameters": "BillBasedPromotion entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Chèn dữ liệu bằng parameters, không ghi các cột generated.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BillBasedPromotionDAO.cs",
+    "class": "BillBasedPromotionDAO",
+    "name": "Query",
+    "parameters": "string sql, MySqlParameter[] parameters, MySqlConnection? conn, MySqlTransaction? tx, CancellationToken ct",
+    "return": "Task<List<BillBasedPromotion>>",
+    "description": "Đọc DTO qua DbCommands, dùng lại connection/transaction nếu được truyền.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BillBasedPromotionDAO.cs",
+    "class": "BillBasedPromotionDAO",
+    "name": "Map",
+    "parameters": "MySqlDataReader r",
+    "return": "BillBasedPromotion",
+    "description": "Ánh xạ một dòng MySQL sang DTO, giữ đúng nullability.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BillBasedPromotionDAO.Relations.cs",
+    "class": "BillBasedPromotionDAO",
+    "name": "FindByPromotion",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<BillBasedPromotion>>",
+    "description": "Tìm dữ liệu theo Promotion.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BillBasedPromotionDAO.Relations.cs",
+    "class": "BillBasedPromotionDAO",
+    "name": "DeleteByPromotion",
+    "parameters": "int id,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct=default",
+    "return": "Task<int>",
+    "description": "Xóa dữ liệu theo khóa được truyền, để ràng buộc FK của MySQL bảo vệ tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookCategoryDAO.cs",
+    "class": "BookCategoryDAO",
+    "name": "FindByBook",
+    "parameters": "int bookId, MySqlConnection? conn=null,MySqlTransaction? tx=null,CancellationToken ct=default",
+    "return": "Task<List<BookCategory>>",
+    "description": "Tìm dữ liệu theo Book.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookCategoryDAO.cs",
+    "class": "BookCategoryDAO",
+    "name": "Insert",
+    "parameters": "BookCategory entity,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct=default",
+    "return": "Task<int>",
+    "description": "Chèn dữ liệu bằng parameters, không ghi các cột generated.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookCategoryDAO.cs",
+    "class": "BookCategoryDAO",
+    "name": "DeleteByBook",
+    "parameters": "int bookId,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct=default",
+    "return": "Task<int>",
+    "description": "Xóa dữ liệu theo khóa được truyền, để ràng buộc FK của MySQL bảo vệ tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.BusinessQueries.cs",
+    "class": "BookDAO",
+    "name": "HasHistory",
+    "parameters": "int id, MySqlConnection conn, MySqlTransaction tx, CancellationToken ct = default",
+    "return": "Task<bool>",
+    "description": "Thực hiện HasHistory trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.BusinessQueries.cs",
+    "class": "BookDAO",
+    "name": "SearchStock",
+    "parameters": "string range, int limit, int offset, CancellationToken ct = default",
+    "return": "Task<List<Book>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.BusinessQueries.cs",
+    "class": "BookDAO",
+    "name": "CountStock",
+    "parameters": "string range, CancellationToken ct = default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.BusinessQueries.cs",
+    "class": "BookDAO",
+    "name": "SearchPublic",
+    "parameters": "string query,int limit,int offset,CancellationToken ct=default",
+    "return": "Task<List<Book>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.BusinessQueries.cs",
+    "class": "BookDAO",
+    "name": "CountPublic",
+    "parameters": "string query,CancellationToken ct=default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.BusinessQueries.cs",
+    "class": "BookDAO",
+    "name": "FindLowStock",
+    "parameters": "int limit,int offset,CancellationToken ct=default",
+    "return": "Task<List<Book>>",
+    "description": "Đọc sách hiện sắp hết cho Dashboard theo BR-25.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.BusinessQueries.cs",
+    "class": "BookDAO",
+    "name": "CountLowStock",
+    "parameters": "CancellationToken ct=default",
+    "return": "Task<long>",
+    "description": "Đếm sách hiện sắp hết để phân trang Dashboard.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.cs",
+    "class": "BookDAO",
+    "name": "FindAll",
+    "parameters": "int limit = 20, int offset = 0, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<Book>>",
+    "description": "Đọc dữ liệu All bằng truy vấn tham số.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.cs",
+    "class": "BookDAO",
+    "name": "FindById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<Book?>",
+    "description": "Tìm dữ liệu theo Id.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.cs",
+    "class": "BookDAO",
+    "name": "FindByIdForUpdate",
+    "parameters": "int id, MySqlConnection conn, MySqlTransaction tx, CancellationToken ct = default",
+    "return": "Task<Book?>",
+    "description": "Tìm dữ liệu theo Id For Update.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.cs",
+    "class": "BookDAO",
+    "name": "Search",
+    "parameters": "string query, int limit, int offset, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<Book>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.cs",
+    "class": "BookDAO",
+    "name": "Count",
+    "parameters": "string query = \"\", MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.cs",
+    "class": "BookDAO",
+    "name": "Insert",
+    "parameters": "Book entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Chèn dữ liệu bằng parameters, không ghi các cột generated.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.cs",
+    "class": "BookDAO",
+    "name": "Update",
+    "parameters": "Book entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.cs",
+    "class": "BookDAO",
+    "name": "DeleteById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Xóa dữ liệu theo khóa được truyền, để ràng buộc FK của MySQL bảo vệ tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.cs",
+    "class": "BookDAO",
+    "name": "Query",
+    "parameters": "string sql, MySqlParameter[] parameters, MySqlConnection? conn, MySqlTransaction? tx, CancellationToken ct",
+    "return": "Task<List<Book>>",
+    "description": "Đọc DTO qua DbCommands, dùng lại connection/transaction nếu được truyền.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.cs",
+    "class": "BookDAO",
+    "name": "Map",
+    "parameters": "MySqlDataReader r",
+    "return": "Book",
+    "description": "Ánh xạ một dòng MySQL sang DTO, giữ đúng nullability.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.Relations.cs",
+    "class": "BookDAO",
+    "name": "UpdateStock",
+    "parameters": "int id, int stock, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Cập nhật Stock theo điều kiện của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.Relations.cs",
+    "class": "BookDAO",
+    "name": "UpdateStockAndCost",
+    "parameters": "int id, int stock, decimal cost, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Cập nhật StockAndCost theo điều kiện của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.Relations.cs",
+    "class": "BookDAO",
+    "name": "UpdateStatus",
+    "parameters": "int id, string status, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Cập nhật Status theo điều kiện của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/BookDAO.Reporting.cs",
+    "class": "BookDAO",
+    "name": "FindUsedInPeriod",
+    "parameters": "DateTime from,DateTime to,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct=default",
+    "return": "Task<List<Book>>",
+    "description": "Đọc dữ liệu UsedInPeriod bằng truy vấn tham số.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CartDAO.cs",
+    "class": "CartDAO",
+    "name": "Insert",
+    "parameters": "Cart entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Chèn dữ liệu bằng parameters, không ghi các cột generated.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CartDAO.cs",
+    "class": "CartDAO",
+    "name": "Query",
+    "parameters": "string sql, MySqlParameter[] parameters, MySqlConnection? conn, MySqlTransaction? tx, CancellationToken ct",
+    "return": "Task<List<Cart>>",
+    "description": "Đọc DTO qua DbCommands, dùng lại connection/transaction nếu được truyền.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CartDAO.cs",
+    "class": "CartDAO",
+    "name": "Map",
+    "parameters": "MySqlDataReader r",
+    "return": "Cart",
+    "description": "Ánh xạ một dòng MySQL sang DTO, giữ đúng nullability.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CartDAO.Relations.cs",
+    "class": "CartDAO",
+    "name": "FindByUser",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<Cart>>",
+    "description": "Tìm dữ liệu theo User.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CartDetailDAO.cs",
+    "class": "CartDetailDAO",
+    "name": "Insert",
+    "parameters": "CartDetail entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Chèn dữ liệu bằng parameters, không ghi các cột generated.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CartDetailDAO.cs",
+    "class": "CartDetailDAO",
+    "name": "DeleteById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Xóa dữ liệu theo khóa được truyền, để ràng buộc FK của MySQL bảo vệ tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CartDetailDAO.cs",
+    "class": "CartDetailDAO",
+    "name": "Query",
+    "parameters": "string sql, MySqlParameter[] parameters, MySqlConnection? conn, MySqlTransaction? tx, CancellationToken ct",
+    "return": "Task<List<CartDetail>>",
+    "description": "Đọc DTO qua DbCommands, dùng lại connection/transaction nếu được truyền.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CartDetailDAO.cs",
+    "class": "CartDetailDAO",
+    "name": "Map",
+    "parameters": "MySqlDataReader r",
+    "return": "CartDetail",
+    "description": "Ánh xạ một dòng MySQL sang DTO, giữ đúng nullability.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CartDetailDAO.Relations.cs",
+    "class": "CartDetailDAO",
+    "name": "FindByCart",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<CartDetail>>",
+    "description": "Tìm dữ liệu theo Cart.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CartDetailDAO.Relations.cs",
+    "class": "CartDetailDAO",
+    "name": "FindByCartAndBook",
+    "parameters": "int cartId, int bookId, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<CartDetail?>",
+    "description": "Tìm dữ liệu theo Cart And Book.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CartDetailDAO.Relations.cs",
+    "class": "CartDetailDAO",
+    "name": "FindByCartIdAndDetailId",
+    "parameters": "int cartId, int detailId, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<CartDetail?>",
+    "description": "Tìm dữ liệu theo Cart Id And Detail Id.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CartDetailDAO.Relations.cs",
+    "class": "CartDetailDAO",
+    "name": "UpdateQuantity",
+    "parameters": "int id, int quantity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Cập nhật Quantity theo điều kiện của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CategoryDAO.cs",
+    "class": "CategoryDAO",
+    "name": "FindAll",
+    "parameters": "int limit = 20, int offset = 0, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<Category>>",
+    "description": "Đọc dữ liệu All bằng truy vấn tham số.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CategoryDAO.cs",
+    "class": "CategoryDAO",
+    "name": "FindById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<Category?>",
+    "description": "Tìm dữ liệu theo Id.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CategoryDAO.cs",
+    "class": "CategoryDAO",
+    "name": "FindByIdForUpdate",
+    "parameters": "int id, MySqlConnection conn, MySqlTransaction tx, CancellationToken ct = default",
+    "return": "Task<Category?>",
+    "description": "Tìm dữ liệu theo Id For Update.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CategoryDAO.cs",
+    "class": "CategoryDAO",
+    "name": "Search",
+    "parameters": "string query, int limit, int offset, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<Category>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CategoryDAO.cs",
+    "class": "CategoryDAO",
+    "name": "Count",
+    "parameters": "string query = \"\", MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CategoryDAO.cs",
+    "class": "CategoryDAO",
+    "name": "Insert",
+    "parameters": "Category entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Chèn dữ liệu bằng parameters, không ghi các cột generated.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CategoryDAO.cs",
+    "class": "CategoryDAO",
+    "name": "Update",
+    "parameters": "Category entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CategoryDAO.cs",
+    "class": "CategoryDAO",
+    "name": "DeleteById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Xóa dữ liệu theo khóa được truyền, để ràng buộc FK của MySQL bảo vệ tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CategoryDAO.cs",
+    "class": "CategoryDAO",
+    "name": "Query",
+    "parameters": "string sql, MySqlParameter[] parameters, MySqlConnection? conn, MySqlTransaction? tx, CancellationToken ct",
+    "return": "Task<List<Category>>",
+    "description": "Đọc DTO qua DbCommands, dùng lại connection/transaction nếu được truyền.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CategoryDAO.cs",
+    "class": "CategoryDAO",
+    "name": "Map",
+    "parameters": "MySqlDataReader r",
+    "return": "Category",
+    "description": "Ánh xạ một dòng MySQL sang DTO, giữ đúng nullability.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/CategoryDAO.References.cs",
+    "class": "CategoryDAO",
+    "name": "HasReferences",
+    "parameters": "int id,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct=default",
+    "return": "Task<bool>",
+    "description": "Thực hiện HasReferences trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/EmployeeDAO.BusinessQueries.cs",
+    "class": "EmployeeDAO",
+    "name": "HasTransactions",
+    "parameters": "int id, MySqlConnection conn, MySqlTransaction tx, CancellationToken ct = default",
+    "return": "Task<bool>",
+    "description": "Thực hiện HasTransactions trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/EmployeeDAO.cs",
+    "class": "EmployeeDAO",
+    "name": "FindAll",
+    "parameters": "int limit = 20, int offset = 0, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<Employee>>",
+    "description": "Đọc dữ liệu All bằng truy vấn tham số.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/EmployeeDAO.cs",
+    "class": "EmployeeDAO",
+    "name": "FindById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<Employee?>",
+    "description": "Tìm dữ liệu theo Id.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/EmployeeDAO.cs",
+    "class": "EmployeeDAO",
+    "name": "FindByIdForUpdate",
+    "parameters": "int id, MySqlConnection conn, MySqlTransaction tx, CancellationToken ct = default",
+    "return": "Task<Employee?>",
+    "description": "Tìm dữ liệu theo Id For Update.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/EmployeeDAO.cs",
+    "class": "EmployeeDAO",
+    "name": "Search",
+    "parameters": "string query, int limit, int offset, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<Employee>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/EmployeeDAO.cs",
+    "class": "EmployeeDAO",
+    "name": "Count",
+    "parameters": "string query = \"\", MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/EmployeeDAO.cs",
+    "class": "EmployeeDAO",
+    "name": "Insert",
+    "parameters": "Employee entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Chèn dữ liệu bằng parameters, không ghi các cột generated.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/EmployeeDAO.cs",
+    "class": "EmployeeDAO",
+    "name": "Update",
+    "parameters": "Employee entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/EmployeeDAO.cs",
+    "class": "EmployeeDAO",
+    "name": "DeleteById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Xóa dữ liệu theo khóa được truyền, để ràng buộc FK của MySQL bảo vệ tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/EmployeeDAO.cs",
+    "class": "EmployeeDAO",
+    "name": "Query",
+    "parameters": "string sql, MySqlParameter[] parameters, MySqlConnection? conn, MySqlTransaction? tx, CancellationToken ct",
+    "return": "Task<List<Employee>>",
+    "description": "Đọc DTO qua DbCommands, dùng lại connection/transaction nếu được truyền.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/EmployeeDAO.cs",
+    "class": "EmployeeDAO",
+    "name": "Map",
+    "parameters": "MySqlDataReader r",
+    "return": "Employee",
+    "description": "Ánh xạ một dòng MySQL sang DTO, giữ đúng nullability.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/EmployeeDAO.Relations.cs",
+    "class": "EmployeeDAO",
+    "name": "FindByUserName",
+    "parameters": "string userName, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<Employee?>",
+    "description": "Tìm dữ liệu theo User Name.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/EmployeeDAO.Reporting.cs",
+    "class": "EmployeeDAO",
+    "name": "FindUsedInPeriod",
+    "parameters": "DateTime from,DateTime to,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct=default",
+    "return": "Task<List<Employee>>",
+    "description": "Đọc dữ liệu UsedInPeriod bằng truy vấn tham số.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/GoodsReceivedNoteDAO.cs",
+    "class": "GoodsReceivedNoteDAO",
+    "name": "FindAll",
+    "parameters": "int limit = 20, int offset = 0, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<GoodsReceivedNote>>",
+    "description": "Đọc dữ liệu All bằng truy vấn tham số.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/GoodsReceivedNoteDAO.cs",
+    "class": "GoodsReceivedNoteDAO",
+    "name": "FindById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<GoodsReceivedNote?>",
+    "description": "Tìm dữ liệu theo Id.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/GoodsReceivedNoteDAO.cs",
+    "class": "GoodsReceivedNoteDAO",
+    "name": "FindByIdForUpdate",
+    "parameters": "int id, MySqlConnection conn, MySqlTransaction tx, CancellationToken ct = default",
+    "return": "Task<GoodsReceivedNote?>",
+    "description": "Tìm dữ liệu theo Id For Update.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/GoodsReceivedNoteDAO.cs",
+    "class": "GoodsReceivedNoteDAO",
+    "name": "Search",
+    "parameters": "string query, int limit, int offset, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<GoodsReceivedNote>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/GoodsReceivedNoteDAO.cs",
+    "class": "GoodsReceivedNoteDAO",
+    "name": "Count",
+    "parameters": "string query = \"\", MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/GoodsReceivedNoteDAO.cs",
+    "class": "GoodsReceivedNoteDAO",
+    "name": "Insert",
+    "parameters": "GoodsReceivedNote entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Chèn dữ liệu bằng parameters, không ghi các cột generated.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/GoodsReceivedNoteDAO.cs",
+    "class": "GoodsReceivedNoteDAO",
+    "name": "Update",
+    "parameters": "GoodsReceivedNote entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/GoodsReceivedNoteDAO.cs",
+    "class": "GoodsReceivedNoteDAO",
+    "name": "DeleteById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Xóa dữ liệu theo khóa được truyền, để ràng buộc FK của MySQL bảo vệ tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/GoodsReceivedNoteDAO.cs",
+    "class": "GoodsReceivedNoteDAO",
+    "name": "Query",
+    "parameters": "string sql, MySqlParameter[] parameters, MySqlConnection? conn, MySqlTransaction? tx, CancellationToken ct",
+    "return": "Task<List<GoodsReceivedNote>>",
+    "description": "Đọc DTO qua DbCommands, dùng lại connection/transaction nếu được truyền.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/GoodsReceivedNoteDAO.cs",
+    "class": "GoodsReceivedNoteDAO",
+    "name": "Map",
+    "parameters": "MySqlDataReader r",
+    "return": "GoodsReceivedNote",
+    "description": "Ánh xạ một dòng MySQL sang DTO, giữ đúng nullability.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/GoodsReceivedNoteDAO.Relations.cs",
+    "class": "GoodsReceivedNoteDAO",
+    "name": "MarkCompleted",
+    "parameters": "int id, DateTime completed, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Thực hiện MarkCompleted trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/GRNDetailDAO.cs",
+    "class": "GRNDetailDAO",
+    "name": "FindById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<GRNDetail?>",
+    "description": "Tìm dữ liệu theo Id.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/GRNDetailDAO.cs",
+    "class": "GRNDetailDAO",
+    "name": "Insert",
+    "parameters": "GRNDetail entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Chèn dữ liệu bằng parameters, không ghi các cột generated.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/GRNDetailDAO.cs",
+    "class": "GRNDetailDAO",
+    "name": "Update",
+    "parameters": "GRNDetail entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/GRNDetailDAO.cs",
+    "class": "GRNDetailDAO",
+    "name": "DeleteById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Xóa dữ liệu theo khóa được truyền, để ràng buộc FK của MySQL bảo vệ tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/GRNDetailDAO.cs",
+    "class": "GRNDetailDAO",
+    "name": "Query",
+    "parameters": "string sql, MySqlParameter[] parameters, MySqlConnection? conn, MySqlTransaction? tx, CancellationToken ct",
+    "return": "Task<List<GRNDetail>>",
+    "description": "Đọc DTO qua DbCommands, dùng lại connection/transaction nếu được truyền.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/GRNDetailDAO.cs",
+    "class": "GRNDetailDAO",
+    "name": "Map",
+    "parameters": "MySqlDataReader r",
+    "return": "GRNDetail",
+    "description": "Ánh xạ một dòng MySQL sang DTO, giữ đúng nullability.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/GRNDetailDAO.Relations.cs",
+    "class": "GRNDetailDAO",
+    "name": "FindByGRN",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<GRNDetail>>",
+    "description": "Tìm dữ liệu theo G R N.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/InventoryTransactionDAO.cs",
+    "class": "InventoryTransactionDAO",
+    "name": "Insert",
+    "parameters": "InventoryTransaction entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Chèn dữ liệu bằng parameters, không ghi các cột generated.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/InventoryTransactionDAO.cs",
+    "class": "InventoryTransactionDAO",
+    "name": "Query",
+    "parameters": "string sql, MySqlParameter[] parameters, MySqlConnection? conn, MySqlTransaction? tx, CancellationToken ct",
+    "return": "Task<List<InventoryTransaction>>",
+    "description": "Đọc DTO qua DbCommands, dùng lại connection/transaction nếu được truyền.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/InventoryTransactionDAO.cs",
+    "class": "InventoryTransactionDAO",
+    "name": "Map",
+    "parameters": "MySqlDataReader r",
+    "return": "InventoryTransaction",
+    "description": "Ánh xạ một dòng MySQL sang DTO, giữ đúng nullability.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/InventoryTransactionDAO.Relations.cs",
+    "class": "InventoryTransactionDAO",
+    "name": "FindByOrder",
+    "parameters": "int orderId,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct=default",
+    "return": "Task<List<InventoryTransaction>>",
+    "description": "Tìm dữ liệu theo Order.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/InventoryTransactionDAO.Relations.cs",
+    "class": "InventoryTransactionDAO",
+    "name": "FindByBook",
+    "parameters": "int bookId,int limit,int offset,CancellationToken ct=default",
+    "return": "Task<List<InventoryTransaction>>",
+    "description": "Tìm dữ liệu theo Book.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/InventoryTransactionDAO.Relations.cs",
+    "class": "InventoryTransactionDAO",
+    "name": "CountByBook",
+    "parameters": "int bookId,CancellationToken ct=default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/OrderDAO.BusinessQueries.cs",
+    "class": "OrderDAO",
+    "name": "CountByUser",
+    "parameters": "int userId, CancellationToken ct = default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/OrderDAO.BusinessQueries.cs",
+    "class": "OrderDAO",
+    "name": "CountByPromotion",
+    "parameters": "int id, MySqlConnection conn, MySqlTransaction tx, CancellationToken ct = default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/OrderDAO.cs",
+    "class": "OrderDAO",
+    "name": "FindAll",
+    "parameters": "int limit = 20, int offset = 0, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<Order>>",
+    "description": "Đọc dữ liệu All bằng truy vấn tham số.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/OrderDAO.cs",
+    "class": "OrderDAO",
+    "name": "FindById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<Order?>",
+    "description": "Tìm dữ liệu theo Id.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/OrderDAO.cs",
+    "class": "OrderDAO",
+    "name": "FindByIdForUpdate",
+    "parameters": "int id, MySqlConnection conn, MySqlTransaction tx, CancellationToken ct = default",
+    "return": "Task<Order?>",
+    "description": "Tìm dữ liệu theo Id For Update.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/OrderDAO.cs",
+    "class": "OrderDAO",
+    "name": "Search",
+    "parameters": "string query, int limit, int offset, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<Order>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/OrderDAO.cs",
+    "class": "OrderDAO",
+    "name": "Count",
+    "parameters": "string query = \"\", MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/OrderDAO.cs",
+    "class": "OrderDAO",
+    "name": "Insert",
+    "parameters": "Order entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Chèn dữ liệu bằng parameters, không ghi các cột generated.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/OrderDAO.cs",
+    "class": "OrderDAO",
+    "name": "Query",
+    "parameters": "string sql, MySqlParameter[] parameters, MySqlConnection? conn, MySqlTransaction? tx, CancellationToken ct",
+    "return": "Task<List<Order>>",
+    "description": "Đọc DTO qua DbCommands, dùng lại connection/transaction nếu được truyền.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/OrderDAO.cs",
+    "class": "OrderDAO",
+    "name": "Map",
+    "parameters": "MySqlDataReader r",
+    "return": "Order",
+    "description": "Ánh xạ một dòng MySQL sang DTO, giữ đúng nullability.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/OrderDAO.Relations.cs",
+    "class": "OrderDAO",
+    "name": "FindByUser",
+    "parameters": "int userId, int limit, int offset, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<Order>>",
+    "description": "Tìm dữ liệu theo User.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/OrderDAO.Relations.cs",
+    "class": "OrderDAO",
+    "name": "FindByDateRange",
+    "parameters": "DateTime from, DateTime to, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<Order>>",
+    "description": "Tìm dữ liệu theo Date Range.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/OrderDAO.Relations.cs",
+    "class": "OrderDAO",
+    "name": "UpdateStatus",
+    "parameters": "int id, string status, int? employeeId, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Cập nhật Status theo điều kiện của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/OrderDAO.Relations.cs",
+    "class": "OrderDAO",
+    "name": "UpdatePaymentStatus",
+    "parameters": "int id, string status, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Cập nhật PaymentStatus theo điều kiện của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/OrderDetailDAO.BusinessQueries.cs",
+    "class": "OrderDetailDAO",
+    "name": "FindByDateRange",
+    "parameters": "DateTime from, DateTime to, MySqlConnection? conn=null, MySqlTransaction? tx=null, CancellationToken ct = default",
+    "return": "Task<List<OrderDetail>>",
+    "description": "Tìm dữ liệu theo Date Range.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/OrderDetailDAO.cs",
+    "class": "OrderDetailDAO",
+    "name": "Insert",
+    "parameters": "OrderDetail entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Chèn dữ liệu bằng parameters, không ghi các cột generated.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/OrderDetailDAO.cs",
+    "class": "OrderDetailDAO",
+    "name": "Query",
+    "parameters": "string sql, MySqlParameter[] parameters, MySqlConnection? conn, MySqlTransaction? tx, CancellationToken ct",
+    "return": "Task<List<OrderDetail>>",
+    "description": "Đọc DTO qua DbCommands, dùng lại connection/transaction nếu được truyền.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/OrderDetailDAO.cs",
+    "class": "OrderDetailDAO",
+    "name": "Map",
+    "parameters": "MySqlDataReader r",
+    "return": "OrderDetail",
+    "description": "Ánh xạ một dòng MySQL sang DTO, giữ đúng nullability.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/OrderDetailDAO.Relations.cs",
+    "class": "OrderDetailDAO",
+    "name": "FindByOrder",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<OrderDetail>>",
+    "description": "Tìm dữ liệu theo Order.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/PaymentDAO.cs",
+    "class": "PaymentDAO",
+    "name": "FindAll",
+    "parameters": "int limit = 20, int offset = 0, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<Payment>>",
+    "description": "Đọc dữ liệu All bằng truy vấn tham số.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/PaymentDAO.cs",
+    "class": "PaymentDAO",
+    "name": "FindById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<Payment?>",
+    "description": "Tìm dữ liệu theo Id.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/PaymentDAO.cs",
+    "class": "PaymentDAO",
+    "name": "Query",
+    "parameters": "string sql, MySqlParameter[] parameters, MySqlConnection? conn, MySqlTransaction? tx, CancellationToken ct",
+    "return": "Task<List<Payment>>",
+    "description": "Đọc DTO qua DbCommands, dùng lại connection/transaction nếu được truyền.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/PaymentDAO.cs",
+    "class": "PaymentDAO",
+    "name": "Map",
+    "parameters": "MySqlDataReader r",
+    "return": "Payment",
+    "description": "Ánh xạ một dòng MySQL sang DTO, giữ đúng nullability.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/ProductPromotionDAO.BusinessQueries.cs",
+    "class": "ProductPromotionDAO",
+    "name": "DeleteByBook",
+    "parameters": "int bookId, MySqlConnection conn, MySqlTransaction tx, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Xóa dữ liệu theo khóa được truyền, để ràng buộc FK của MySQL bảo vệ tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/ProductPromotionDAO.BusinessQueries.cs",
+    "class": "ProductPromotionDAO",
+    "name": "FindEffectiveByBook",
+    "parameters": "int bookId, DateTime at, MySqlConnection conn, MySqlTransaction tx, CancellationToken ct = default",
+    "return": "Task<List<ProductPromotion>>",
+    "description": "Đọc dữ liệu EffectiveByBook bằng truy vấn tham số.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/ProductPromotionDAO.cs",
+    "class": "ProductPromotionDAO",
+    "name": "Insert",
+    "parameters": "ProductPromotion entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Chèn dữ liệu bằng parameters, không ghi các cột generated.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/ProductPromotionDAO.cs",
+    "class": "ProductPromotionDAO",
+    "name": "Query",
+    "parameters": "string sql, MySqlParameter[] parameters, MySqlConnection? conn, MySqlTransaction? tx, CancellationToken ct",
+    "return": "Task<List<ProductPromotion>>",
+    "description": "Đọc DTO qua DbCommands, dùng lại connection/transaction nếu được truyền.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/ProductPromotionDAO.cs",
+    "class": "ProductPromotionDAO",
+    "name": "Map",
+    "parameters": "MySqlDataReader r",
+    "return": "ProductPromotion",
+    "description": "Ánh xạ một dòng MySQL sang DTO, giữ đúng nullability.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/ProductPromotionDAO.Relations.cs",
+    "class": "ProductPromotionDAO",
+    "name": "FindByPromotion",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<ProductPromotion>>",
+    "description": "Tìm dữ liệu theo Promotion.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/ProductPromotionDAO.Relations.cs",
+    "class": "ProductPromotionDAO",
+    "name": "DeleteByPromotion",
+    "parameters": "int id,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct=default",
+    "return": "Task<int>",
+    "description": "Xóa dữ liệu theo khóa được truyền, để ràng buộc FK của MySQL bảo vệ tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/PromotionDAO.cs",
+    "class": "PromotionDAO",
+    "name": "FindAll",
+    "parameters": "int limit = 20, int offset = 0, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<Promotion>>",
+    "description": "Đọc dữ liệu All bằng truy vấn tham số.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/PromotionDAO.cs",
+    "class": "PromotionDAO",
+    "name": "FindById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<Promotion?>",
+    "description": "Tìm dữ liệu theo Id.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/PromotionDAO.cs",
+    "class": "PromotionDAO",
+    "name": "FindByIdForUpdate",
+    "parameters": "int id, MySqlConnection conn, MySqlTransaction tx, CancellationToken ct = default",
+    "return": "Task<Promotion?>",
+    "description": "Tìm dữ liệu theo Id For Update.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/PromotionDAO.cs",
+    "class": "PromotionDAO",
+    "name": "Search",
+    "parameters": "string query, int limit, int offset, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<Promotion>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/PromotionDAO.cs",
+    "class": "PromotionDAO",
+    "name": "Count",
+    "parameters": "string query = \"\", MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/PromotionDAO.cs",
+    "class": "PromotionDAO",
+    "name": "Insert",
+    "parameters": "Promotion entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Chèn dữ liệu bằng parameters, không ghi các cột generated.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/PromotionDAO.cs",
+    "class": "PromotionDAO",
+    "name": "Update",
+    "parameters": "Promotion entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/PromotionDAO.cs",
+    "class": "PromotionDAO",
+    "name": "DeleteById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Xóa dữ liệu theo khóa được truyền, để ràng buộc FK của MySQL bảo vệ tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/PromotionDAO.cs",
+    "class": "PromotionDAO",
+    "name": "Query",
+    "parameters": "string sql, MySqlParameter[] parameters, MySqlConnection? conn, MySqlTransaction? tx, CancellationToken ct",
+    "return": "Task<List<Promotion>>",
+    "description": "Đọc DTO qua DbCommands, dùng lại connection/transaction nếu được truyền.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/PromotionDAO.cs",
+    "class": "PromotionDAO",
+    "name": "Map",
+    "parameters": "MySqlDataReader r",
+    "return": "Promotion",
+    "description": "Ánh xạ một dòng MySQL sang DTO, giữ đúng nullability.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/PromotionDAO.Relations.cs",
+    "class": "PromotionDAO",
+    "name": "FindEffective",
+    "parameters": "DateTime at, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<Promotion>>",
+    "description": "Đọc dữ liệu Effective bằng truy vấn tham số.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/ShippingMethodDAO.cs",
+    "class": "ShippingMethodDAO",
+    "name": "FindAll",
+    "parameters": "int limit = 20, int offset = 0, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<ShippingMethod>>",
+    "description": "Đọc dữ liệu All bằng truy vấn tham số.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/ShippingMethodDAO.cs",
+    "class": "ShippingMethodDAO",
+    "name": "FindById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<ShippingMethod?>",
+    "description": "Tìm dữ liệu theo Id.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/ShippingMethodDAO.cs",
+    "class": "ShippingMethodDAO",
+    "name": "FindByIdForUpdate",
+    "parameters": "int id, MySqlConnection conn, MySqlTransaction tx, CancellationToken ct = default",
+    "return": "Task<ShippingMethod?>",
+    "description": "Tìm dữ liệu theo Id For Update.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/ShippingMethodDAO.cs",
+    "class": "ShippingMethodDAO",
+    "name": "Search",
+    "parameters": "string query, int limit, int offset, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<ShippingMethod>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/ShippingMethodDAO.cs",
+    "class": "ShippingMethodDAO",
+    "name": "Count",
+    "parameters": "string query = \"\", MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/ShippingMethodDAO.cs",
+    "class": "ShippingMethodDAO",
+    "name": "Insert",
+    "parameters": "ShippingMethod entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Chèn dữ liệu bằng parameters, không ghi các cột generated.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/ShippingMethodDAO.cs",
+    "class": "ShippingMethodDAO",
+    "name": "Update",
+    "parameters": "ShippingMethod entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/ShippingMethodDAO.cs",
+    "class": "ShippingMethodDAO",
+    "name": "DeleteById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Xóa dữ liệu theo khóa được truyền, để ràng buộc FK của MySQL bảo vệ tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/ShippingMethodDAO.cs",
+    "class": "ShippingMethodDAO",
+    "name": "Query",
+    "parameters": "string sql, MySqlParameter[] parameters, MySqlConnection? conn, MySqlTransaction? tx, CancellationToken ct",
+    "return": "Task<List<ShippingMethod>>",
+    "description": "Đọc DTO qua DbCommands, dùng lại connection/transaction nếu được truyền.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/ShippingMethodDAO.cs",
+    "class": "ShippingMethodDAO",
+    "name": "Map",
+    "parameters": "MySqlDataReader r",
+    "return": "ShippingMethod",
+    "description": "Ánh xạ một dòng MySQL sang DTO, giữ đúng nullability.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/ShippingMethodDAO.Relations.cs",
+    "class": "ShippingMethodDAO",
+    "name": "FindActive",
+    "parameters": "MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<ShippingMethod>>",
+    "description": "Đọc dữ liệu Active bằng truy vấn tham số.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/SupplierDAO.cs",
+    "class": "SupplierDAO",
+    "name": "FindAll",
+    "parameters": "int limit = 20, int offset = 0, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<Supplier>>",
+    "description": "Đọc dữ liệu All bằng truy vấn tham số.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/SupplierDAO.cs",
+    "class": "SupplierDAO",
+    "name": "FindById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<Supplier?>",
+    "description": "Tìm dữ liệu theo Id.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/SupplierDAO.cs",
+    "class": "SupplierDAO",
+    "name": "FindByIdForUpdate",
+    "parameters": "int id, MySqlConnection conn, MySqlTransaction tx, CancellationToken ct = default",
+    "return": "Task<Supplier?>",
+    "description": "Tìm dữ liệu theo Id For Update.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/SupplierDAO.cs",
+    "class": "SupplierDAO",
+    "name": "Search",
+    "parameters": "string query, int limit, int offset, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<Supplier>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/SupplierDAO.cs",
+    "class": "SupplierDAO",
+    "name": "Count",
+    "parameters": "string query = \"\", MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/SupplierDAO.cs",
+    "class": "SupplierDAO",
+    "name": "Insert",
+    "parameters": "Supplier entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Chèn dữ liệu bằng parameters, không ghi các cột generated.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/SupplierDAO.cs",
+    "class": "SupplierDAO",
+    "name": "Update",
+    "parameters": "Supplier entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/SupplierDAO.cs",
+    "class": "SupplierDAO",
+    "name": "DeleteById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Xóa dữ liệu theo khóa được truyền, để ràng buộc FK của MySQL bảo vệ tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/SupplierDAO.cs",
+    "class": "SupplierDAO",
+    "name": "Query",
+    "parameters": "string sql, MySqlParameter[] parameters, MySqlConnection? conn, MySqlTransaction? tx, CancellationToken ct",
+    "return": "Task<List<Supplier>>",
+    "description": "Đọc DTO qua DbCommands, dùng lại connection/transaction nếu được truyền.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/SupplierDAO.cs",
+    "class": "SupplierDAO",
+    "name": "Map",
+    "parameters": "MySqlDataReader r",
+    "return": "Supplier",
+    "description": "Ánh xạ một dòng MySQL sang DTO, giữ đúng nullability.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/SupplierDAO.References.cs",
+    "class": "SupplierDAO",
+    "name": "HasReferences",
+    "parameters": "int id,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct=default",
+    "return": "Task<bool>",
+    "description": "Thực hiện HasReferences trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/UserDAO.cs",
+    "class": "UserDAO",
+    "name": "FindAll",
+    "parameters": "int limit = 20, int offset = 0, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<User>>",
+    "description": "Đọc dữ liệu All bằng truy vấn tham số.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/UserDAO.cs",
+    "class": "UserDAO",
+    "name": "FindById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<User?>",
+    "description": "Tìm dữ liệu theo Id.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/UserDAO.cs",
+    "class": "UserDAO",
+    "name": "FindByIdForUpdate",
+    "parameters": "int id, MySqlConnection conn, MySqlTransaction tx, CancellationToken ct = default",
+    "return": "Task<User?>",
+    "description": "Tìm dữ liệu theo Id For Update.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/UserDAO.cs",
+    "class": "UserDAO",
+    "name": "Search",
+    "parameters": "string query, int limit, int offset, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<User>>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/UserDAO.cs",
+    "class": "UserDAO",
+    "name": "Count",
+    "parameters": "string query = \"\", MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<long>",
+    "description": "Đếm dữ liệu phù hợp để phân trang/kiểm tra tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/UserDAO.cs",
+    "class": "UserDAO",
+    "name": "Insert",
+    "parameters": "User entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Chèn dữ liệu bằng parameters, không ghi các cột generated.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/UserDAO.cs",
+    "class": "UserDAO",
+    "name": "Update",
+    "parameters": "User entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/UserDAO.cs",
+    "class": "UserDAO",
+    "name": "DeleteById",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Xóa dữ liệu theo khóa được truyền, để ràng buộc FK của MySQL bảo vệ tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/UserDAO.cs",
+    "class": "UserDAO",
+    "name": "Query",
+    "parameters": "string sql, MySqlParameter[] parameters, MySqlConnection? conn, MySqlTransaction? tx, CancellationToken ct",
+    "return": "Task<List<User>>",
+    "description": "Đọc DTO qua DbCommands, dùng lại connection/transaction nếu được truyền.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/UserDAO.cs",
+    "class": "UserDAO",
+    "name": "Map",
+    "parameters": "MySqlDataReader r",
+    "return": "User",
+    "description": "Ánh xạ một dòng MySQL sang DTO, giữ đúng nullability.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/UserDAO.Relations.cs",
+    "class": "UserDAO",
+    "name": "FindByUserName",
+    "parameters": "string userName, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<User?>",
+    "description": "Tìm dữ liệu theo User Name.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/UserDAO.Reporting.cs",
+    "class": "UserDAO",
+    "name": "FindUsedInPeriod",
+    "parameters": "DateTime from,DateTime to,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct=default",
+    "return": "Task<List<User>>",
+    "description": "Đọc dữ liệu UsedInPeriod bằng truy vấn tham số.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/VoucherPromotionDAO.cs",
+    "class": "VoucherPromotionDAO",
+    "name": "Insert",
+    "parameters": "VoucherPromotion entity, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<int>",
+    "description": "Chèn dữ liệu bằng parameters, không ghi các cột generated.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/VoucherPromotionDAO.cs",
+    "class": "VoucherPromotionDAO",
+    "name": "Query",
+    "parameters": "string sql, MySqlParameter[] parameters, MySqlConnection? conn, MySqlTransaction? tx, CancellationToken ct",
+    "return": "Task<List<VoucherPromotion>>",
+    "description": "Đọc DTO qua DbCommands, dùng lại connection/transaction nếu được truyền.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/VoucherPromotionDAO.cs",
+    "class": "VoucherPromotionDAO",
+    "name": "Map",
+    "parameters": "MySqlDataReader r",
+    "return": "VoucherPromotion",
+    "description": "Ánh xạ một dòng MySQL sang DTO, giữ đúng nullability.",
+    "visibility": "private"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/VoucherPromotionDAO.Relations.cs",
+    "class": "VoucherPromotionDAO",
+    "name": "FindByPromotion",
+    "parameters": "int id, MySqlConnection? conn = null, MySqlTransaction? tx = null, CancellationToken ct = default",
+    "return": "Task<List<VoucherPromotion>>",
+    "description": "Tìm dữ liệu theo Promotion.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/DataAccess/VoucherPromotionDAO.Relations.cs",
+    "class": "VoucherPromotionDAO",
+    "name": "DeleteByPromotion",
+    "parameters": "int id,MySqlConnection conn,MySqlTransaction tx,CancellationToken ct=default",
+    "return": "Task<int>",
+    "description": "Xóa dữ liệu theo khóa được truyền, để ràng buộc FK của MySQL bảo vệ tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/Exceptions/DAOException.cs",
+    "class": "DAOException",
+    "name": "DAOException",
+    "parameters": "string message",
+    "return": "",
+    "description": "Khởi tạo lỗi với thông báo mô tả.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/Exceptions/DAOException.cs",
+    "class": "DAOException",
+    "name": "DAOException",
+    "parameters": "string message, Exception inner",
+    "return": "",
+    "description": "Khởi tạo lỗi và giữ lại nguyên nhân gốc.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/Infrastructure/DbCommands.cs",
+    "class": "DbCommands",
+    "name": "Read",
+    "parameters": "string sql, MySqlParameter[] parameters, Func<MySqlDataReader,T> map, MySqlConnection? conn, MySqlTransaction? tx, CancellationToken ct",
+    "return": "Task<List<T>>",
+    "description": "Đọc dữ liệu ADO.NET và tự giải phóng reader/command.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/Infrastructure/DbCommands.cs",
+    "class": "DbCommands",
+    "name": "Write",
+    "parameters": "string sql, MySqlParameter[] parameters, MySqlConnection? conn, MySqlTransaction? tx, bool identity, CancellationToken ct",
+    "return": "Task<int>",
+    "description": "Ghi dữ liệu ADO.NET và trả ID hoặc số dòng bị ảnh hưởng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/Infrastructure/DbCommands.cs",
+    "class": "DbCommands",
+    "name": "P",
+    "parameters": "string name, object? value",
+    "return": "MySqlParameter",
+    "description": "Thực hiện P trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/Infrastructure/DbConnectionFactory.cs",
+    "class": "DbConnectionFactory",
+    "name": "Configure",
+    "parameters": "string value",
+    "return": "void",
+    "description": "Nhận cấu hình kết nối từ host, không chứa credential cố định.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DAO/Infrastructure/DbConnectionFactory.cs",
+    "class": "DbConnectionFactory",
+    "name": "CreateConnection",
+    "parameters": "",
+    "return": "MySqlConnection",
+    "description": "Tạo connection mới, chưa mở, theo cấu hình hiện tại.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DTO/Entities/Address.cs",
+    "class": "Address",
+    "name": "Address",
+    "parameters": "",
+    "return": "",
+    "description": "Khởi tạo dữ liệu Address chưa gắn với cơ sở dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DTO/Entities/BillBasedPromotion.cs",
+    "class": "BillBasedPromotion",
+    "name": "BillBasedPromotion",
+    "parameters": "",
+    "return": "",
+    "description": "Khởi tạo dữ liệu BillBasedPromotion chưa gắn với cơ sở dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DTO/Entities/Book.cs",
+    "class": "Book",
+    "name": "Book",
+    "parameters": "",
+    "return": "",
+    "description": "Khởi tạo dữ liệu Books chưa gắn với cơ sở dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DTO/Entities/BookCategory.cs",
+    "class": "BookCategory",
+    "name": "BookCategory",
+    "parameters": "",
+    "return": "",
+    "description": "Khởi tạo dữ liệu Book_Category chưa gắn với cơ sở dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DTO/Entities/Cart.cs",
+    "class": "Cart",
+    "name": "Cart",
+    "parameters": "",
+    "return": "",
+    "description": "Khởi tạo dữ liệu Carts chưa gắn với cơ sở dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DTO/Entities/CartDetail.cs",
+    "class": "CartDetail",
+    "name": "CartDetail",
+    "parameters": "",
+    "return": "",
+    "description": "Khởi tạo dữ liệu CartDetail chưa gắn với cơ sở dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DTO/Entities/Category.cs",
+    "class": "Category",
+    "name": "Category",
+    "parameters": "",
+    "return": "",
+    "description": "Khởi tạo dữ liệu Category chưa gắn với cơ sở dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DTO/Entities/Employee.cs",
+    "class": "Employee",
+    "name": "Employee",
+    "parameters": "",
+    "return": "",
+    "description": "Khởi tạo dữ liệu Employee chưa gắn với cơ sở dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DTO/Entities/GoodsReceivedNote.cs",
+    "class": "GoodsReceivedNote",
+    "name": "GoodsReceivedNote",
+    "parameters": "",
+    "return": "",
+    "description": "Khởi tạo dữ liệu GoodsReceivedNote chưa gắn với cơ sở dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DTO/Entities/GRNDetail.cs",
+    "class": "GRNDetail",
+    "name": "GRNDetail",
+    "parameters": "",
+    "return": "",
+    "description": "Khởi tạo dữ liệu GRN_Detail chưa gắn với cơ sở dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DTO/Entities/InventoryTransaction.cs",
+    "class": "InventoryTransaction",
+    "name": "InventoryTransaction",
+    "parameters": "",
+    "return": "",
+    "description": "Khởi tạo dữ liệu InventoryTransaction chưa gắn với cơ sở dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DTO/Entities/Order.cs",
+    "class": "Order",
+    "name": "Order",
+    "parameters": "",
+    "return": "",
+    "description": "Khởi tạo dữ liệu Order chưa gắn với cơ sở dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DTO/Entities/OrderDetail.cs",
+    "class": "OrderDetail",
+    "name": "OrderDetail",
+    "parameters": "",
+    "return": "",
+    "description": "Khởi tạo dữ liệu OrderDetail chưa gắn với cơ sở dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DTO/Entities/Payment.cs",
+    "class": "Payment",
+    "name": "Payment",
+    "parameters": "",
+    "return": "",
+    "description": "Khởi tạo dữ liệu Payments chưa gắn với cơ sở dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DTO/Entities/ProductPromotion.cs",
+    "class": "ProductPromotion",
+    "name": "ProductPromotion",
+    "parameters": "",
+    "return": "",
+    "description": "Khởi tạo dữ liệu ProductPromotion chưa gắn với cơ sở dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DTO/Entities/Promotion.cs",
+    "class": "Promotion",
+    "name": "Promotion",
+    "parameters": "",
+    "return": "",
+    "description": "Khởi tạo dữ liệu Promotions chưa gắn với cơ sở dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DTO/Entities/ShippingMethod.cs",
+    "class": "ShippingMethod",
+    "name": "ShippingMethod",
+    "parameters": "",
+    "return": "",
+    "description": "Khởi tạo dữ liệu ShippingMethod chưa gắn với cơ sở dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DTO/Entities/Supplier.cs",
+    "class": "Supplier",
+    "name": "Supplier",
+    "parameters": "",
+    "return": "",
+    "description": "Khởi tạo dữ liệu Suppliers chưa gắn với cơ sở dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DTO/Entities/User.cs",
+    "class": "User",
+    "name": "User",
+    "parameters": "",
+    "return": "",
+    "description": "Khởi tạo dữ liệu Users chưa gắn với cơ sở dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.DTO/Entities/VoucherPromotion.cs",
+    "class": "VoucherPromotion",
+    "name": "VoucherPromotion",
+    "parameters": "",
+    "return": "",
+    "description": "Khởi tạo dữ liệu VoucherPromotion chưa gắn với cơ sở dữ liệu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/AccountBackendController.cs",
+    "class": "AccountBackendController",
+    "name": "Token",
+    "parameters": "[FromServices] IAntiforgery antiforgery",
+    "return": "IActionResult",
+    "description": "Thực hiện Token trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/AccountBackendController.cs",
+    "class": "AccountBackendController",
+    "name": "Login",
+    "parameters": "LoginRequest request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Kiểm tra bcrypt/trạng thái và trả danh tính đã loại hash mật khẩu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/AccountBackendController.cs",
+    "class": "AccountBackendController",
+    "name": "Register",
+    "parameters": "User request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Register trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/AccountBackendController.cs",
+    "class": "AccountBackendController",
+    "name": "Logout",
+    "parameters": "",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Logout trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/AccountBackendController.cs",
+    "class": "AccountBackendController",
+    "name": "Me",
+    "parameters": "CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Me trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/AccountBackendController.cs",
+    "class": "AccountBackendController",
+    "name": "Update",
+    "parameters": "User request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/AccountBackendController.cs",
+    "class": "AccountBackendController",
+    "name": "Password",
+    "parameters": "PasswordRequest request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Password trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/AccountBackendController.cs",
+    "class": "AccountBackendController",
+    "name": "Addresses",
+    "parameters": "CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Addresses trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/AccountBackendController.cs",
+    "class": "AccountBackendController",
+    "name": "AddAddress",
+    "parameters": "Address request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện AddAddress trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/AccountBackendController.cs",
+    "class": "AccountBackendController",
+    "name": "UpdateAddress",
+    "parameters": "int id,Address request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Cập nhật Address theo điều kiện của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/AccountBackendController.cs",
+    "class": "AccountBackendController",
+    "name": "DeleteAddress",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Xóa dữ liệu theo khóa được truyền, để ràng buộc FK của MySQL bảo vệ tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/BooksBackendController.cs",
+    "class": "BooksBackendController",
+    "name": "Search",
+    "parameters": "string query=\"\",int limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<IActionResult>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/BooksBackendController.cs",
+    "class": "BooksBackendController",
+    "name": "Get",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Đọc và trả dữ liệu  theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/BooksBackendController.cs",
+    "class": "BooksBackendController",
+    "name": "Admin",
+    "parameters": "string query=\"\",int limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Admin trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/BooksBackendController.cs",
+    "class": "BooksBackendController",
+    "name": "Create",
+    "parameters": "Book request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Tạo dữ liệu mới sau validation.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/BooksBackendController.cs",
+    "class": "BooksBackendController",
+    "name": "Update",
+    "parameters": "int id,Book request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/BooksBackendController.cs",
+    "class": "BooksBackendController",
+    "name": "Delete",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Xóa hoặc vô hiệu hóa theo ràng buộc tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/BooksBackendController.cs",
+    "class": "BooksBackendController",
+    "name": "Categories",
+    "parameters": "int id,int[] categoryIds,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Categories trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/CartBackendController.cs",
+    "class": "CartBackendController",
+    "name": "Get",
+    "parameters": "CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Đọc và trả dữ liệu  theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/CartBackendController.cs",
+    "class": "CartBackendController",
+    "name": "Add",
+    "parameters": "CartItemRequest request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Add trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/CartBackendController.cs",
+    "class": "CartBackendController",
+    "name": "Update",
+    "parameters": "int id,QuantityRequest request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/CartBackendController.cs",
+    "class": "CartBackendController",
+    "name": "Delete",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Xóa hoặc vô hiệu hóa theo ràng buộc tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/CartBackendController.cs",
+    "class": "CartBackendController",
+    "name": "Checkout",
+    "parameters": "CheckoutRequest request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Checkout trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/CategoriesBackendController.cs",
+    "class": "CategoriesBackendController",
+    "name": "Get",
+    "parameters": "string query=\"\",int limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<IActionResult>",
+    "description": "Đọc và trả dữ liệu  theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/CategoriesBackendController.cs",
+    "class": "CategoriesBackendController",
+    "name": "Create",
+    "parameters": "Category request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Tạo dữ liệu mới sau validation.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/CategoriesBackendController.cs",
+    "class": "CategoriesBackendController",
+    "name": "Update",
+    "parameters": "int id,Category request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/CategoriesBackendController.cs",
+    "class": "CategoriesBackendController",
+    "name": "Delete",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Xóa hoặc vô hiệu hóa theo ràng buộc tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/CategoriesBackendController.cs",
+    "class": "CategoriesBackendController",
+    "name": "Public",
+    "parameters": "CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Đọc danh mục công khai cho bộ lọc cửa hàng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/CustomersBackendController.cs",
+    "class": "CustomersBackendController",
+    "name": "Search",
+    "parameters": "string query=\"\",int limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<IActionResult>",
+    "description": "Tìm kiếm dữ liệu với phân trang và giới hạn số dòng.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/CustomersBackendController.cs",
+    "class": "CustomersBackendController",
+    "name": "Detail",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Detail trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/CustomersBackendController.cs",
+    "class": "CustomersBackendController",
+    "name": "Create",
+    "parameters": "User request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Tạo dữ liệu mới sau validation.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/CustomersBackendController.cs",
+    "class": "CustomersBackendController",
+    "name": "Update",
+    "parameters": "int id,User request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/CustomersBackendController.cs",
+    "class": "CustomersBackendController",
+    "name": "Status",
+    "parameters": "int id,StatusRequest request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Status trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/EmployeesBackendController.cs",
+    "class": "EmployeesBackendController",
+    "name": "Get",
+    "parameters": "string query=\"\",int limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<IActionResult>",
+    "description": "Đọc và trả dữ liệu  theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/EmployeesBackendController.cs",
+    "class": "EmployeesBackendController",
+    "name": "Create",
+    "parameters": "Employee request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Tạo dữ liệu mới sau validation.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/EmployeesBackendController.cs",
+    "class": "EmployeesBackendController",
+    "name": "Update",
+    "parameters": "int id,Employee request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/EmployeesBackendController.cs",
+    "class": "EmployeesBackendController",
+    "name": "Delete",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Xóa hoặc vô hiệu hóa theo ràng buộc tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/InventoryBackendController.cs",
+    "class": "InventoryBackendController",
+    "name": "Get",
+    "parameters": "string range=\"\",int limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<IActionResult>",
+    "description": "Đọc và trả dữ liệu  theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/InventoryBackendController.cs",
+    "class": "InventoryBackendController",
+    "name": "History",
+    "parameters": "int bookId,int limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện History trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/InventoryBackendController.cs",
+    "class": "InventoryBackendController",
+    "name": "Report",
+    "parameters": "DateTime from,DateTime to,string group=\"revenue\",string period=\"month\",CancellationToken ct=default",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Report trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/InventoryBackendController.cs",
+    "class": "InventoryBackendController",
+    "name": "LowStock",
+    "parameters": "int limit=4,int offset=0,CancellationToken ct=default",
+    "return": "Task<IActionResult>",
+    "description": "Cấp danh sách sách sắp hết cho Dashboard theo BR-25.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/OrdersBackendController.cs",
+    "class": "OrdersBackendController",
+    "name": "Get",
+    "parameters": "int limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<IActionResult>",
+    "description": "Đọc và trả dữ liệu  theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/OrdersBackendController.cs",
+    "class": "OrdersBackendController",
+    "name": "Detail",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Detail trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/OrdersBackendController.cs",
+    "class": "OrdersBackendController",
+    "name": "Cancel",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Hủy đơn Processing, hoàn tồn đã xuất và giữ nguyên giá vốn.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/OrdersBackendController.cs",
+    "class": "OrdersBackendController",
+    "name": "Admin",
+    "parameters": "string query=\"\",int limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Admin trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/OrdersBackendController.cs",
+    "class": "OrdersBackendController",
+    "name": "AdminDetail",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện AdminDetail trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/OrdersBackendController.cs",
+    "class": "OrdersBackendController",
+    "name": "Confirm",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Xác nhận đơn Processing và gán nhân viên đang hoạt động.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/OrdersBackendController.cs",
+    "class": "OrdersBackendController",
+    "name": "Ship",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Chuyển đơn Confirmed sang Shipping.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/OrdersBackendController.cs",
+    "class": "OrdersBackendController",
+    "name": "Complete",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Hoàn thành theo trạng thái hiện tại, đảm bảo bất biến và transaction.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/OrdersBackendController.cs",
+    "class": "OrdersBackendController",
+    "name": "AdminCancel",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện AdminCancel trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/OrdersBackendController.cs",
+    "class": "OrdersBackendController",
+    "name": "Paid",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Paid trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/PromotionsBackendController.cs",
+    "class": "PromotionsBackendController",
+    "name": "Effective",
+    "parameters": "CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Effective trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/PromotionsBackendController.cs",
+    "class": "PromotionsBackendController",
+    "name": "Get",
+    "parameters": "string query=\"\",int limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<IActionResult>",
+    "description": "Đọc và trả dữ liệu  theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/PromotionsBackendController.cs",
+    "class": "PromotionsBackendController",
+    "name": "Detail",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Detail trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/PromotionsBackendController.cs",
+    "class": "PromotionsBackendController",
+    "name": "Create",
+    "parameters": "PromotionRequest request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Tạo dữ liệu mới sau validation.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/PromotionsBackendController.cs",
+    "class": "PromotionsBackendController",
+    "name": "Update",
+    "parameters": "int id,PromotionRequest request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/PromotionsBackendController.cs",
+    "class": "PromotionsBackendController",
+    "name": "Delete",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Xóa hoặc vô hiệu hóa theo ràng buộc tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/ReceiptsBackendController.cs",
+    "class": "ReceiptsBackendController",
+    "name": "Get",
+    "parameters": "string query=\"\",int limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<IActionResult>",
+    "description": "Đọc và trả dữ liệu  theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/ReceiptsBackendController.cs",
+    "class": "ReceiptsBackendController",
+    "name": "Detail",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Detail trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/ReceiptsBackendController.cs",
+    "class": "ReceiptsBackendController",
+    "name": "Create",
+    "parameters": "DraftRequest request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Tạo dữ liệu mới sau validation.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/ReceiptsBackendController.cs",
+    "class": "ReceiptsBackendController",
+    "name": "Update",
+    "parameters": "int id,DraftRequest request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/ReceiptsBackendController.cs",
+    "class": "ReceiptsBackendController",
+    "name": "Save",
+    "parameters": "int id,GRNDetail request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Save trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/ReceiptsBackendController.cs",
+    "class": "ReceiptsBackendController",
+    "name": "Remove",
+    "parameters": "int id,int detailId,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Remove trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/ReceiptsBackendController.cs",
+    "class": "ReceiptsBackendController",
+    "name": "Delete",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Xóa hoặc vô hiệu hóa theo ràng buộc tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/ReceiptsBackendController.cs",
+    "class": "ReceiptsBackendController",
+    "name": "Complete",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Hoàn thành theo trạng thái hiện tại, đảm bảo bất biến và transaction.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/ShippingBackendController.cs",
+    "class": "ShippingBackendController",
+    "name": "Active",
+    "parameters": "CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Active trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/ShippingBackendController.cs",
+    "class": "ShippingBackendController",
+    "name": "All",
+    "parameters": "int limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện All trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/ShippingBackendController.cs",
+    "class": "ShippingBackendController",
+    "name": "Payments",
+    "parameters": "CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Payments trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/ShippingBackendController.cs",
+    "class": "ShippingBackendController",
+    "name": "Create",
+    "parameters": "ShippingMethod request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Tạo dữ liệu mới sau validation.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/ShippingBackendController.cs",
+    "class": "ShippingBackendController",
+    "name": "Update",
+    "parameters": "int id,ShippingMethod request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/ShippingBackendController.cs",
+    "class": "ShippingBackendController",
+    "name": "Disable",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Thực hiện Disable trong luồng xử lý của module.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/SuppliersBackendController.cs",
+    "class": "SuppliersBackendController",
+    "name": "Get",
+    "parameters": "string query=\"\",int limit=20,int offset=0,CancellationToken ct=default",
+    "return": "Task<IActionResult>",
+    "description": "Đọc và trả dữ liệu  theo phạm vi được phép.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/SuppliersBackendController.cs",
+    "class": "SuppliersBackendController",
+    "name": "Create",
+    "parameters": "Supplier request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Tạo dữ liệu mới sau validation.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/SuppliersBackendController.cs",
+    "class": "SuppliersBackendController",
+    "name": "Update",
+    "parameters": "int id,Supplier request,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Cập nhật dữ liệu theo quyền và điều kiện nghiệp vụ.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Controllers/Backend/SuppliersBackendController.cs",
+    "class": "SuppliersBackendController",
+    "name": "Delete",
+    "parameters": "int id,CancellationToken ct",
+    "return": "Task<IActionResult>",
+    "description": "Xóa hoặc vô hiệu hóa theo ràng buộc tham chiếu.",
+    "visibility": "public"
+  },
+  {
+    "file": "BloomBookShop.GUI/Models/BackendRequests.cs",
+    "class": "LoginRequest",
+    "name": "From",
+    "parameters": "Book book",
+    "return": "BookView",
+    "description": "Thực hiện From trong luồng xử lý của module.",
+    "visibility": "public"
+  }
+]
